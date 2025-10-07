@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeployPro Suite - Deployment & Optimization - Made by Hitansh Parikh - 23CS054</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <i class="fas fa-rocket me-2"></i>
+                DeployPro Suite
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" onclick="showSection('home')">
+                            <i class="fas fa-home me-1"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#build-deploy" onclick="showSection('build-deploy')">
+                            <i class="fas fa-hammer me-1"></i>
+                            Build & Deploy
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#performance-optimization" onclick="showSection('performance-optimization')">
+                            <i class="fas fa-tachometer-alt me-1"></i>
+                            Performance
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#monitoring" onclick="showSection('monitoring')">
+                            <i class="fas fa-chart-line me-1"></i>
+                            Monitoring
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cdn-optimization" onclick="showSection('cdn-optimization')">
+                            <i class="fas fa-globe me-1"></i>
+                            CDN & Caching
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#security" onclick="showSection('security')">
+                            <i class="fas fa-shield-alt me-1"></i>
+                            Security
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <!-- Deployment Status -->
+                    <div class="deploy-status me-3">
+                        <span class="badge bg-success" id="deployStatus">
+                            <i class="fas fa-check-circle me-1"></i>
+                            Production Ready
+                        </span>
+                    </div>
+                    
+                    <!-- Quick Deploy -->
+                    <button class="btn btn-outline-light btn-sm" onclick="quickDeploy()">
+                        <i class="fas fa-rocket me-1"></i>
+                        Quick Deploy
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-9 main-content">
+                <!-- Home Section -->
+                <div id="homeSection" class="section active">
+                    <!-- Hero Section -->
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h1 class="display-4 fw-bold text-gradient">
+                                Deployment & Optimization Suite
+                            </h1>
+                            <p class="lead">
+                                Complete deployment pipeline with performance optimization, monitoring, and production-ready configurations
+                            </p>
+                            <div class="attribution-badge">
+                                Made by Hitansh Parikh - 23CS054
+                            </div>
+                            <div class="hero-actions mt-4">
+                                <button class="btn btn-primary btn-lg me-3" onclick="showSection('build-deploy')">
+                                    <i class="fas fa-rocket me-2"></i>
+                                    Start Deployment
+                                </button>
+                                <button class="btn btn-outline-primary btn-lg" onclick="showSection('performance-optimization')">
+                                    <i class="fas fa-tachometer-alt me-2"></i>
+                                    Optimize Performance
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://via.placeholder.com/500x300/007bff/ffffff?text=DeployPro+Suite" alt="DeployPro Suite" class="img-fluid">
+                        </div>
+                    </div>
+                    
+                    <!-- Deployment Dashboard -->
+                    <div class="dashboard-section">
+                        <h2 class="section-title">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Deployment Dashboard
+                        </h2>
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="deployment-overview-chart">
+                                    <canvas id="deploymentOverviewChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="deployment-metrics">
+                                    <div class="metric-card">
+                                        <div class="metric-icon bg-success">
+                                            <i class="fas fa-rocket"></i>
+                                        </div>
+                                        <div class="metric-info">
+                                            <h3 id="successfulDeployments">127</h3>
+                                            <p>Successful Deployments</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metric-card">
+                                        <div class="metric-icon bg-info">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                        <div class="metric-info">
+                                            <h3 id="avgDeployTime">3.2m</h3>
+                                            <p>Average Deploy Time</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metric-card">
+                                        <div class="metric-icon bg-warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="metric-info">
+                                            <h3 id="uptime">99.9%</h3>
+                                            <p>System Uptime</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h2 class="section-title">
+                            <i class="fas fa-bolt me-2"></i>
+                            Quick Actions
+                        </h2>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="action-card" onclick="startBuild()">
+                                    <div class="action-icon bg-primary">
+                                        <i class="fas fa-hammer"></i>
+                                    </div>
+                                    <h5>Build Application</h5>
+                                    <p>Compile and build for production</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <div class="action-card" onclick="optimizePerformance()">
+                                    <div class="action-icon bg-warning">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                    </div>
+                                    <h5>Optimize Performance</h5>
+                                    <p>Analyze and improve application performance</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <div class="action-card" onclick="monitorSystem()">
+                                    <div class="action-icon bg-info">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <h5>Monitor System</h5>
+                                    <p>View real-time system metrics</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Build & Deploy Section -->
+                <div id="build-deploySection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-hammer me-2"></i>Build & Deployment Pipeline</h2>
+                        <p class="text-muted">Automated build, test, and deployment workflow</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-cog me-2"></i>Build Configuration</h5>
+                                <div class="build-config">
+                                    <div class="mb-3">
+                                        <label for="buildEnvironment" class="form-label">Environment</label>
+                                        <select class="form-select" id="buildEnvironment">
+                                            <option value="development">Development</option>
+                                            <option value="staging">Staging</option>
+                                            <option value="production" selected>Production</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="buildType" class="form-label">Build Type</label>
+                                        <select class="form-select" id="buildType">
+                                            <option value="standard">Standard Build</option>
+                                            <option value="optimized" selected>Optimized Build</option>
+                                            <option value="debug">Debug Build</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="deploymentTarget" class="form-label">Deployment Target</label>
+                                        <select class="form-select" id="deploymentTarget">
+                                            <option value="aws">AWS EC2</option>
+                                            <option value="azure">Azure App Service</option>
+                                            <option value="gcp">Google Cloud Platform</option>
+                                            <option value="heroku">Heroku</option>
+                                            <option value="docker" selected>Docker Container</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="build-options">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="minifyAssets" checked>
+                                            <label class="form-check-label" for="minifyAssets">
+                                                Minify CSS/JS Assets
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="enableCompression" checked>
+                                            <label class="form-check-label" for="enableCompression">
+                                                Enable Gzip Compression
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="runTests" checked>
+                                            <label class="form-check-label" for="runTests">
+                                                Run Tests Before Deploy
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="build-actions mt-3">
+                                        <button class="btn btn-primary me-2" onclick="startBuild()">
+                                            <i class="fas fa-play me-1"></i>Start Build
+                                        </button>
+                                        <button class="btn btn-success me-2" onclick="deployToProduction()">
+                                            <i class="fas fa-rocket me-1"></i>Deploy
+                                        </button>
+                                        <button class="btn btn-secondary" onclick="validateConfig()">
+                                            <i class="fas fa-check me-1"></i>Validate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-terminal me-2"></i>Build Output</h5>
+                                <div class="build-console" id="buildConsole">
+                                    <div class="console-welcome">
+                                        <i class="fas fa-terminal fa-2x text-muted mb-3"></i>
+                                        <p>Build console ready</p>
+                                        <button class="btn btn-primary btn-sm" onclick="showSampleBuild()">
+                                            Show Sample Build
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pipeline Status -->
+                    <div class="pipeline-status mt-4">
+                        <h5><i class="fas fa-stream me-2"></i>Deployment Pipeline</h5>
+                        <div class="pipeline-stages">
+                            <div class="pipeline-stage completed">
+                                <div class="stage-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="stage-info">
+                                    <h6>Source Code</h6>
+                                    <p>Code committed and validated</p>
+                                </div>
+                                <div class="stage-status">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="pipeline-stage completed">
+                                <div class="stage-icon">
+                                    <i class="fas fa-hammer"></i>
+                                </div>
+                                <div class="stage-info">
+                                    <h6>Build</h6>
+                                    <p>Application built successfully</p>
+                                </div>
+                                <div class="stage-status">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="pipeline-stage running">
+                                <div class="stage-icon">
+                                    <i class="fas fa-vial"></i>
+                                </div>
+                                <div class="stage-info">
+                                    <h6>Testing</h6>
+                                    <p>Running automated tests</p>
+                                </div>
+                                <div class="stage-status">
+                                    <i class="fas fa-spinner fa-spin text-info"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="pipeline-stage pending">
+                                <div class="stage-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <div class="stage-info">
+                                    <h6>Deploy</h6>
+                                    <p>Waiting for test completion</p>
+                                </div>
+                                <div class="stage-status">
+                                    <i class="fas fa-clock text-muted"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Performance Optimization Section -->
+                <div id="performance-optimizationSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tachometer-alt me-2"></i>Performance Optimization</h2>
+                        <p class="text-muted">Analyze and optimize application performance</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-chart-area me-2"></i>Performance Metrics</h5>
+                                <div class="performance-dashboard">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="performance-chart">
+                                                <canvas id="performanceChart" width="300" height="200"></canvas>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="optimization-metrics">
+                                                <div class="metric-item">
+                                                    <div class="metric-label">Page Load Time</div>
+                                                    <div class="metric-value" id="pageLoadTime">2.1s</div>
+                                                    <div class="metric-improvement text-success">-15%</div>
+                                                </div>
+                                                
+                                                <div class="metric-item">
+                                                    <div class="metric-label">First Contentful Paint</div>
+                                                    <div class="metric-value" id="firstContentfulPaint">1.2s</div>
+                                                    <div class="metric-improvement text-success">-22%</div>
+                                                </div>
+                                                
+                                                <div class="metric-item">
+                                                    <div class="metric-label">Time to Interactive</div>
+                                                    <div class="metric-value" id="timeToInteractive">3.1s</div>
+                                                    <div class="metric-improvement text-warning">+5%</div>
+                                                </div>
+                                                
+                                                <div class="metric-item">
+                                                    <div class="metric-label">Bundle Size</div>
+                                                    <div class="metric-value" id="bundleSize">1.2MB</div>
+                                                    <div class="metric-improvement text-success">-30%</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="optimization-actions mt-3">
+                                    <button class="btn btn-primary me-2" onclick="analyzePerformance()">
+                                        <i class="fas fa-search me-1"></i>Analyze Performance
+                                    </button>
+                                    <button class="btn btn-success me-2" onclick="optimizeAssets()">
+                                        <i class="fas fa-magic me-1"></i>Optimize Assets
+                                    </button>
+                                    <button class="btn btn-info me-2" onclick="generateLighthouseReport()">
+                                        <i class="fas fa-lighthouse me-1"></i>Lighthouse Report
+                                    </button>
+                                    <button class="btn btn-warning" onclick="enableLazyLoading()">
+                                        <i class="fas fa-eye me-1"></i>Enable Lazy Loading
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-exclamation-triangle me-2"></i>Optimization Suggestions</h5>
+                                <div class="optimization-suggestions" id="optimizationSuggestions">
+                                    <!-- Suggestions will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Code Splitting -->
+                    <div class="row mt-4">
+                        <div class="col-lg-6">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-code-branch me-2"></i>Code Splitting</h5>
+                                <div class="code-splitting">
+                                    <div class="splitting-options">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="routeBasedSplitting" checked>
+                                            <label class="form-check-label" for="routeBasedSplitting">
+                                                Route-based Splitting
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="componentSplitting">
+                                            <label class="form-check-label" for="componentSplitting">
+                                                Component-level Splitting
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="vendorSplitting" checked>
+                                            <label class="form-check-label" for="vendorSplitting">
+                                                Vendor Library Splitting
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="splitting-analysis mt-3">
+                                        <div class="analysis-item">
+                                            <span class="analysis-label">Main Bundle:</span>
+                                            <span class="analysis-value">450KB</span>
+                                        </div>
+                                        <div class="analysis-item">
+                                            <span class="analysis-label">Vendor Bundle:</span>
+                                            <span class="analysis-value">320KB</span>
+                                        </div>
+                                        <div class="analysis-item">
+                                            <span class="analysis-label">Route Chunks:</span>
+                                            <span class="analysis-value">8 files</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn btn-primary mt-3" onclick="applySplitting()">
+                                        <i class="fas fa-cut me-1"></i>Apply Code Splitting
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-compress me-2"></i>Asset Optimization</h5>
+                                <div class="asset-optimization">
+                                    <div class="optimization-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>Image Compression</span>
+                                            <button class="btn btn-sm btn-outline-primary" onclick="compressImages()">
+                                                Compress
+                                            </button>
+                                        </div>
+                                        <div class="progress mt-2">
+                                            <div class="progress-bar bg-success" style="width: 85%"></div>
+                                        </div>
+                                        <small class="text-muted">15 images optimized, 2.1MB saved</small>
+                                    </div>
+                                    
+                                    <div class="optimization-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>CSS Minification</span>
+                                            <button class="btn btn-sm btn-outline-success" onclick="minifyCSS()">
+                                                Minify
+                                            </button>
+                                        </div>
+                                        <div class="progress mt-2">
+                                            <div class="progress-bar bg-info" style="width: 92%"></div>
+                                        </div>
+                                        <small class="text-muted">8 CSS files minified, 145KB saved</small>
+                                    </div>
+                                    
+                                    <div class="optimization-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>JavaScript Minification</span>
+                                            <button class="btn btn-sm btn-outline-warning" onclick="minifyJS()">
+                                                Minify
+                                            </button>
+                                        </div>
+                                        <div class="progress mt-2">
+                                            <div class="progress-bar bg-warning" style="width: 78%"></div>
+                                        </div>
+                                        <small class="text-muted">12 JS files minified, 890KB saved</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Monitoring Section -->
+                <div id="monitoringSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-line me-2"></i>System Monitoring</h2>
+                        <p class="text-muted">Real-time monitoring and alerting system</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="monitoring-dashboard">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="monitoring-metric">
+                                            <div class="metric-icon bg-success">
+                                                <i class="fas fa-server"></i>
+                                            </div>
+                                            <div class="metric-info">
+                                                <h4 id="serverUptime">99.95%</h4>
+                                                <p>Server Uptime</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-3">
+                                        <div class="monitoring-metric">
+                                            <div class="metric-icon bg-info">
+                                                <i class="fas fa-users"></i>
+                                            </div>
+                                            <div class="metric-info">
+                                                <h4 id="activeUsers">1,247</h4>
+                                                <p>Active Users</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-3">
+                                        <div class="monitoring-metric">
+                                            <div class="metric-icon bg-warning">
+                                                <i class="fas fa-bolt"></i>
+                                            </div>
+                                            <div class="metric-info">
+                                                <h4 id="responseTime">245ms</h4>
+                                                <p>Avg Response Time</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-3">
+                                        <div class="monitoring-metric">
+                                            <div class="metric-icon bg-danger">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                            </div>
+                                            <div class="metric-info">
+                                                <h4 id="errorRate">0.02%</h4>
+                                                <p>Error Rate</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-lg-8">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-chart-line me-2"></i>Real-time Metrics</h5>
+                                <div class="monitoring-chart">
+                                    <canvas id="monitoringChart" width="400" height="200"></canvas>
+                                </div>
+                                
+                                <div class="monitoring-controls mt-3">
+                                    <button class="btn btn-primary me-2" onclick="startMonitoring()">
+                                        <i class="fas fa-play me-1"></i>Start Monitoring
+                                    </button>
+                                    <button class="btn btn-danger me-2" onclick="stopMonitoring()">
+                                        <i class="fas fa-stop me-1"></i>Stop Monitoring
+                                    </button>
+                                    <button class="btn btn-info me-2" onclick="exportMetrics()">
+                                        <i class="fas fa-download me-1"></i>Export Data
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="resetMetrics()">
+                                        <i class="fas fa-refresh me-1"></i>Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-bell me-2"></i>Alerts & Notifications</h5>
+                                <div class="alerts-panel" id="alertsPanel">
+                                    <!-- Alerts will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <div class="deploy-panel mt-3">
+                                <h5><i class="fas fa-history me-2"></i>Recent Events</h5>
+                                <div class="events-log" id="eventsLog">
+                                    <!-- Events will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CDN & Caching Section -->
+                <div id="cdn-optimizationSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-globe me-2"></i>CDN & Caching Optimization</h2>
+                        <p class="text-muted">Content delivery and caching strategies</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-network-wired me-2"></i>CDN Configuration</h5>
+                                <div class="cdn-config">
+                                    <div class="mb-3">
+                                        <label for="cdnProvider" class="form-label">CDN Provider</label>
+                                        <select class="form-select" id="cdnProvider">
+                                            <option value="cloudflare" selected>Cloudflare</option>
+                                            <option value="amazonaws">AWS CloudFront</option>
+                                            <option value="azure">Azure CDN</option>
+                                            <option value="gcp">Google Cloud CDN</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="cacheStrategy" class="form-label">Cache Strategy</label>
+                                        <select class="form-select" id="cacheStrategy">
+                                            <option value="aggressive">Aggressive Caching</option>
+                                            <option value="standard" selected>Standard Caching</option>
+                                            <option value="conservative">Conservative Caching</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="cache-settings">
+                                        <h6>Cache Rules</h6>
+                                        <div class="cache-rule">
+                                            <div class="rule-pattern">*.css, *.js</div>
+                                            <div class="rule-ttl">1 year</div>
+                                            <div class="rule-status">
+                                                <span class="badge bg-success">Active</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="cache-rule">
+                                            <div class="rule-pattern">*.png, *.jpg, *.gif</div>
+                                            <div class="rule-ttl">6 months</div>
+                                            <div class="rule-status">
+                                                <span class="badge bg-success">Active</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="cache-rule">
+                                            <div class="rule-pattern">*.html</div>
+                                            <div class="rule-ttl">1 hour</div>
+                                            <div class="rule-status">
+                                                <span class="badge bg-warning">Modified</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="cdn-actions mt-3">
+                                        <button class="btn btn-primary me-2" onclick="configureCDN()">
+                                            <i class="fas fa-cog me-1"></i>Configure CDN
+                                        </button>
+                                        <button class="btn btn-warning me-2" onclick="purgeCache()">
+                                            <i class="fas fa-trash me-1"></i>Purge Cache
+                                        </button>
+                                        <button class="btn btn-info" onclick="testCDN()">
+                                            <i class="fas fa-vial me-1"></i>Test CDN
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-chart-pie me-2"></i>Cache Performance</h5>
+                                <div class="cache-performance">
+                                    <div class="performance-chart">
+                                        <canvas id="cachePerformanceChart" width="300" height="200"></canvas>
+                                    </div>
+                                    
+                                    <div class="cache-stats mt-3">
+                                        <div class="stat-item">
+                                            <span class="stat-label">Cache Hit Rate:</span>
+                                            <span class="stat-value text-success">94.2%</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Bandwidth Saved:</span>
+                                            <span class="stat-value text-info">2.3TB</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Response Time:</span>
+                                            <span class="stat-value text-warning">45ms</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Global Locations:</span>
+                                            <span class="stat-value text-primary">165</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service Worker -->
+                    <div class="row mt-4">
+                        <div class="col-lg-12">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-cogs me-2"></i>Service Worker Configuration</h5>
+                                <div class="service-worker-config">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="sw-options">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="enableSW" checked>
+                                                    <label class="form-check-label" for="enableSW">
+                                                        Enable Service Worker
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="offlineSupport" checked>
+                                                    <label class="form-check-label" for="offlineSupport">
+                                                        Offline Support
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="backgroundSync">
+                                                    <label class="form-check-label" for="backgroundSync">
+                                                        Background Sync
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="pushNotifications">
+                                                    <label class="form-check-label" for="pushNotifications">
+                                                        Push Notifications
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="sw-status">
+                                                <div class="status-item">
+                                                    <span class="status-label">Service Worker:</span>
+                                                    <span class="badge bg-success">Active</span>
+                                                </div>
+                                                <div class="status-item">
+                                                    <span class="status-label">Cache Size:</span>
+                                                    <span class="status-value">15.2MB</span>
+                                                </div>
+                                                <div class="status-item">
+                                                    <span class="status-label">Cached Resources:</span>
+                                                    <span class="status-value">147 files</span>
+                                                </div>
+                                                <div class="status-item">
+                                                    <span class="status-label">Last Updated:</span>
+                                                    <span class="status-value">2 hours ago</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="sw-actions mt-3">
+                                        <button class="btn btn-primary me-2" onclick="updateServiceWorker()">
+                                            <i class="fas fa-sync me-1"></i>Update SW
+                                        </button>
+                                        <button class="btn btn-warning me-2" onclick="clearSWCache()">
+                                            <i class="fas fa-trash me-1"></i>Clear Cache
+                                        </button>
+                                        <button class="btn btn-info" onclick="testOfflineMode()">
+                                            <i class="fas fa-wifi me-1"></i>Test Offline
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Section -->
+                <div id="securitySection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-shield-alt me-2"></i>Security & Compliance</h2>
+                        <p class="text-muted">Security configurations and compliance monitoring</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-lock me-2"></i>SSL/TLS Configuration</h5>
+                                <div class="ssl-config">
+                                    <div class="ssl-status">
+                                        <div class="status-indicator bg-success"></div>
+                                        <div class="ssl-info">
+                                            <h6>SSL Certificate Active</h6>
+                                            <p>Valid until: March 15, 2025</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="ssl-details mt-3">
+                                        <div class="detail-item">
+                                            <span class="detail-label">Certificate Type:</span>
+                                            <span class="detail-value">Wildcard SSL</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Encryption:</span>
+                                            <span class="detail-value">256-bit</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Protocol:</span>
+                                            <span class="detail-value">TLS 1.3</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-label">HSTS:</span>
+                                            <span class="badge bg-success">Enabled</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="ssl-actions mt-3">
+                                        <button class="btn btn-primary me-2" onclick="renewSSL()">
+                                            <i class="fas fa-sync me-1"></i>Renew SSL
+                                        </button>
+                                        <button class="btn btn-info" onclick="testSSL()">
+                                            <i class="fas fa-vial me-1"></i>Test SSL
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="deploy-panel mt-3">
+                                <h5><i class="fas fa-user-shield me-2"></i>Access Control</h5>
+                                <div class="access-control">
+                                    <div class="access-rules">
+                                        <div class="rule-item">
+                                            <div class="rule-pattern">/admin/*</div>
+                                            <div class="rule-action">
+                                                <span class="badge bg-danger">Restricted</span>
+                                            </div>
+                                        </div>
+                                        <div class="rule-item">
+                                            <div class="rule-pattern">/api/*</div>
+                                            <div class="rule-action">
+                                                <span class="badge bg-warning">Rate Limited</span>
+                                            </div>
+                                        </div>
+                                        <div class="rule-item">
+                                            <div class="rule-pattern">/*</div>
+                                            <div class="rule-action">
+                                                <span class="badge bg-success">Public</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn btn-primary mt-3" onclick="configureAccess()">
+                                        <i class="fas fa-cog me-1"></i>Configure Access
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="deploy-panel">
+                                <h5><i class="fas fa-chart-bar me-2"></i>Security Metrics</h5>
+                                <div class="security-metrics">
+                                    <div class="security-score">
+                                        <div class="score-circle">
+                                            <div class="score-value">A+</div>
+                                        </div>
+                                        <div class="score-details">
+                                            <h6>Security Score</h6>
+                                            <p>Excellent security configuration</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="security-checks mt-3">
+                                        <div class="check-item">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>HTTPS Enforcement</span>
+                                        </div>
+                                        <div class="check-item">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>Content Security Policy</span>
+                                        </div>
+                                        <div class="check-item">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>XSS Protection</span>
+                                        </div>
+                                        <div class="check-item">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>CSRF Protection</span>
+                                        </div>
+                                        <div class="check-item">
+                                            <i class="fas fa-exclamation-triangle text-warning"></i>
+                                            <span>Security Headers</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-primary mt-3" onclick="runSecurityScan()">
+                                    <i class="fas fa-search me-1"></i>Security Scan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-3 sidebar">
+                <!-- Deployment Status Widget -->
+                <div class="deploy-widget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-rocket me-2"></i>Deployment Status</h5>
+                    </div>
+                    <div class="deployment-summary">
+                        <div class="status-item">
+                            <div class="status-indicator bg-success"></div>
+                            <div class="status-info">
+                                <h6>Production</h6>
+                                <p>v2.1.3 - Deployed 2h ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="status-item">
+                            <div class="status-indicator bg-warning"></div>
+                            <div class="status-info">
+                                <h6>Staging</h6>
+                                <p>v2.2.0 - Testing in progress</p>
+                            </div>
+                        </div>
+                        
+                        <div class="status-item">
+                            <div class="status-indicator bg-info"></div>
+                            <div class="status-info">
+                                <h6>Development</h6>
+                                <p>v2.2.1 - Active development</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Tools Widget -->
+                <div class="tools-widget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-tools me-2"></i>Quick Tools</h5>
+                    </div>
+                    <div class="tools-list">
+                        <button class="tool-btn" onclick="quickHealthCheck()">
+                            <i class="fas fa-heartbeat me-2"></i>Health Check
+                        </button>
+                        <button class="tool-btn" onclick="rollbackDeployment()">
+                            <i class="fas fa-undo me-2"></i>Rollback
+                        </button>
+                        <button class="tool-btn" onclick="scalingControls()">
+                            <i class="fas fa-expand-arrows-alt me-2"></i>Auto Scaling
+                        </button>
+                        <button class="tool-btn" onclick="backupData()">
+                            <i class="fas fa-database me-2"></i>Backup Data
+                        </button>
+                        <button class="tool-btn" onclick="viewLogs()">
+                            <i class="fas fa-file-alt me-2"></i>View Logs
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- System Health Widget -->
+                <div class="health-widget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-heartbeat me-2"></i>System Health</h5>
+                    </div>
+                    <div class="health-status">
+                        <div class="health-item">
+                            <div class="health-label">CPU Usage</div>
+                            <div class="health-progress">
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" style="width: 45%"></div>
+                                </div>
+                                <span class="health-value">45%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="health-item">
+                            <div class="health-label">Memory Usage</div>
+                            <div class="health-progress">
+                                <div class="progress">
+                                    <div class="progress-bar bg-warning" style="width: 68%"></div>
+                                </div>
+                                <span class="health-value">68%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="health-item">
+                            <div class="health-label">Disk Usage</div>
+                            <div class="health-progress">
+                                <div class="progress">
+                                    <div class="progress-bar bg-info" style="width: 32%"></div>
+                                </div>
+                                <span class="health-value">32%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="health-item">
+                            <div class="health-label">Network I/O</div>
+                            <div class="health-progress">
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" style="width: 23%"></div>
+                                </div>
+                                <span class="health-value">23%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notifications Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Prism.js for syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
